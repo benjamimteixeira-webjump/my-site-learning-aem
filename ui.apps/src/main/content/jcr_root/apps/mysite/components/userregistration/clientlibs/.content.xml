@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  .content.xml para ClientLibs
+  
+  CONCEITO CLIENT LIBRARIES (clientlibs):
+  - Sistema do AEM para gerenciar recursos CSS/JS
+  - Permite concatenação, minificação e cache
+  - Controle de dependências entre bibliotecas
+  - Categorias para incluir em páginas
+  
+  PROPRIEDADES:
+  - categories: Array de categorias desta clientlib
+  - dependencies: Clientlibs que devem carregar antes
+  - embed: Clientlibs a serem incorporadas nesta
+  
+  USO EM HTL:
+  <sly data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html">
+    <sly data-sly-call="${clientlib.css @ categories='mysite.userregistration'}"/>
+    <sly data-sly-call="${clientlib.js @ categories='mysite.userregistration'}"/>
+  </sly>
+-->
+<jcr:root xmlns:cq="http://www.day.com/jcr/cq/1.0" 
+          xmlns:jcr="http://www.jcp.org/jcr/1.0"
+    jcr:primaryType="cq:ClientLibraryFolder"
+    categories="[mysite.userregistration]"
+    dependencies="[mysite.base]"/>

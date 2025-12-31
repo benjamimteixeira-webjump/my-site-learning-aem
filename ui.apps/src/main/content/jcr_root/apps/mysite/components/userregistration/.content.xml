@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  .content.xml: Metadados do componente no JCR
+  
+  CONCEITO JCR (Java Content Repository):
+  - É o repositório de conteúdo do AEM
+  - Estrutura hierárquica como sistema de arquivos
+  - Cada nó tem propriedades e tipos
+  - XML representa a estrutura para versionamento
+  
+  PROPRIEDADES IMPORTANTES:
+  - jcr:primaryType: Tipo do nó JCR
+  - jcr:title: Título exibido no editor
+  - componentGroup: Grupo no seletor de componentes
+  - sling:resourceSuperType: Herança de componentes
+-->
+<jcr:root xmlns:cq="http://www.day.com/jcr/cq/1.0" 
+          xmlns:jcr="http://www.jcp.org/jcr/1.0"
+    jcr:primaryType="cq:Component"
+    jcr:title="Cadastro de Usuário"
+    jcr:description="Componente para cadastro de novos usuários com integração à API"
+    componentGroup="My Site - Content"/>
