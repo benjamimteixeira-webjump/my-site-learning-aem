@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  _cq_design_dialog.xml: Design Dialog (Policy)
+  
+  CONCEITO POLICY:
+  - Configurações globais aplicadas a todos os componentes deste tipo
+  - Definidas em templates editáveis
+  - Centralizam configurações comuns
+  - Separação entre configuração de conteúdo (dialog) e design (policy)
+  
+  USO:
+  1. Vá para Templates > Editar Template
+  2. Modo "Structure" > Clique na Policy do componente
+  3. Configure valores padrão e restrições
+  4. Todas as páginas baseadas no template herdam essas configs
+-->
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+          xmlns:granite="http://www.adobe.com/jcr/granite/1.0"
+          xmlns:cq="http://www.day.com/jcr/cq/1.0"
+          xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:primaryType="nt:unstructured"
+    jcr:title="Policy - Cadastro de Usuário"
+    sling:resourceType="cq/gui/components/authoring/dialog"
+    helpPath="https://www.adobe.com/go/aem6_5_docs_en">
+    
+    <content
+        jcr:primaryType="nt:unstructured"
+        sling:resourceType="granite/ui/components/coral/foundation/container">
+        
+        <items jcr:primaryType="nt:unstructured">
+            
+            <tabs
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="granite/ui/components/coral/foundation/tabs"
+                maximized="{Boolean}true">
+                
+                <items jcr:primaryType="nt:unstructured">
+                    
+                    <!-- Aba: Configurações de Design -->
+                    <designSettings
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Design"
+                        sling:resourceType="granite/ui/components/coral/foundation/container"
+                        margin="{Boolean}true">
+                        
+                        <items jcr:primaryType="nt:unstructured">
+                            
+                            <columns
+                                jcr:primaryType="nt:unstructured"
+                                sling:resourceType="granite/ui/components/coral/foundation/fixedcolumns"
+                                margin="{Boolean}true">
+                                
+                                <items jcr:primaryType="nt:unstructured">
+                                    
+                                    <column
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="granite/ui/components/coral/foundation/container">
+                                        
+                                        <items jcr:primaryType="nt:unstructured">
+                                            
+                                            <!-- Tema CSS -->
+                                            <cssTheme
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                                                fieldLabel="Tema Visual"
+                                                fieldDescription="Estilo visual do formulário"
+                                                name="./cssTheme">
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <default
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="Padrão"
+                                                        value="default"/>
+                                                    <light
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="Claro"
+                                                        value="light"/>
+                                                    <dark
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="Escuro"
+                                                        value="dark"/>
+                                                </items>
+                                            </cssTheme>
+                                            
+                                            <!-- Largura do Formulário -->
+                                            <formWidth
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/select"
+                                                fieldLabel="Largura do Formulário"
+                                                fieldDescription="Largura máxima do formulário"
+                                                name="./formWidth">
+                                                <items jcr:primaryType="nt:unstructured">
+                                                    <small
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="Pequeno (400px)"
+                                                        value="small"/>
+                                                    <medium
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="Médio (600px)"
+                                                        value="medium"
+                                                        selected="{Boolean}true"/>
+                                                    <large
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="Grande (800px)"
+                                                        value="large"/>
+                                                    <full
+                                                        jcr:primaryType="nt:unstructured"
+                                                        text="Largura Total"
+                                                        value="full"/>
+                                                </items>
+                                            </formWidth>
+                                            
+                                            <!-- Classes CSS Customizadas -->
+                                            <customCssClasses
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="granite/ui/components/coral/foundation/form/textfield"
+                                                fieldLabel="Classes CSS Customizadas"
+                                                fieldDescription="Classes CSS adicionais para estilização personalizada"
+                                                name="./customCssClasses"/>
+                                            
+                                        </items>
+                                    </column>
+                                </items>
+                            </columns>
+                        </items>
+                    </designSettings>
+                    
+                </items>
+            </tabs>
+        </items>
+    </content>
+</jcr:root>

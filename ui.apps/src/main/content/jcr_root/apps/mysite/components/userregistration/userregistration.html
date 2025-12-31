@@ -1,0 +1,106 @@
+<!--
+  Componente de Cadastro de Usuário
+  
+  CONCEITO HTL (HTML Template Language):
+  - Linguagem de template do AEM, similar a JSP mas mais segura
+  - Usa data-sly-* atributos para lógica
+  - Contexto automático de escape XSS
+  - Integração com Sling Models via data-sly-use
+  
+  PRINCIPAIS ATRIBUTOS HTL:
+  - data-sly-use: Carrega Sling Model ou script
+  - data-sly-test: Renderiza condicionalmente
+  - data-sly-list: Loop sobre coleções
+  - data-sly-attribute: Define atributos dinamicamente
+  - ${}: Expressões para acessar propriedades
+-->
+<div data-sly-use.model="com.mysite.core.models.UserRegistrationModel" class="user-registration-component"
+    data-component="user-registration">
+
+    <!-- Título e Descrição -->
+    <div class="user-registration__header">
+        <h2 class="user-registration__title">${model.title}</h2>
+        <p data-sly-test="${model.description}" class="user-registration__description">
+            ${model.description}
+        </p>
+    </div>
+
+    <!-- Formulário -->
+    <form class="user-registration__form" id="userRegistrationForm" data-servlet-url="/bin/mysite/register">
+
+        <!-- Campo Nome -->
+        <div data-sly-test="${model.showNameField}" class="user-registration__field">
+            <label for="userName" class="user-registration__label">
+                Nome <span class="required">*</span>
+            </label>
+            <input type="text" id="userName" name="name" class="user-registration__input" required minlength="3"
+                maxlength="100" placeholder="Digite seu nome completo">
+            <span class="user-registration__error" data-error-for="userName"></span>
+        </div>
+
+        <!-- Campo Email -->
+        <div data-sly-test="${model.showEmailField}" class="user-registration__field">
+            <label for="userEmail" class="user-registration__label">
+                Email <span class="required">*</span>
+            </label>
+            <input type="email" id="userEmail" name="email" class="user-registration__input" required
+                placeholder="seu@email.com">
+            <span class="user-registration__error" data-error-for="userEmail"></span>
+        </div>
+
+        <!-- Campo Senha -->
+        <div data-sly-test="${model.showPasswordField}" class="user-registration__field">
+            <label for="userPassword" class="user-registration__label">
+                Senha <span class="required">*</span>
+            </label>
+            <input type="password" id="userPassword" name="password" class="user-registration__input" required
+                minlength="6" placeholder="Mínimo 6 caracteres">
+            <span class="user-registration__error" data-error-for="userPassword"></span>
+        </div>
+
+        <!-- Campo Role -->
+        <div data-sly-test="${model.showRoleField}" class="user-registration__field">
+            <label for="userRole" class="user-registration__label">
+                Tipo de Usuário <span class="required">*</span>
+            </label>
+            <select id="userRole" name="role" class="user-registration__select" required>
+                <option value="">Selecione...</option>
+                <option value="USER">Usuário</option>
+                <option value="MANAGER">Gerente</option>
+                <option value="ADMIN">Administrador</option>
+            </select>
+            <span class="user-registration__error" data-error-for="userRole"></span>
+        </div>
+
+        <!-- Botão de Submit -->
+        <div class="user-registration__actions">
+            <button type="submit" class="user-registration__button" id="submitButton">
+                ${model.submitButtonText}
+            </button>
+        </div>
+
+        <!-- Mensagens de Feedback -->
+        <div class="user-registration__message 
+                    user-registration__message--success" id="successMessage" style="display: none;"
+            data-success-text="${model.successMessage}">
+            ${model.successMessage}
+        </div>
+
+        <div class="user-registration__message 
+                    user-registration__message--error" id="errorMessage" style="display: none;"
+            data-error-text="${model.errorMessage}">
+            ${model.errorMessage}
+        </div>
+    </form>
+
+    <!-- Loading Spinner -->
+    <div class="user-registration__loading" id="loadingSpinner" style="display: none;">
+        <div class="spinner"></div>
+        <p>Processando...</p>
+    </div>
+</div>
+
+<!-- Incluir ClientLib JavaScript -->
+<sly data-sly-use.clientLib="/libs/granite/sightly/templates/clientlib.html">
+    <sly data-sly-call="${clientLib.js @ categories='mysite.userregistration'}" />
+</sly>
